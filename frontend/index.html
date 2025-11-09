@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust WASM Compiler Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦀 Rust WASM On-the-Fly Compiler</h1>
+            <p class="subtitle">Write Rust code to transform a vector of integers, compile it to WASM, and see the results instantly!</p>
+        </header>
+
+        <main>
+            <section class="code-section">
+                <div class="section-header">
+                    <h2>Write Your Rust Code</h2>
+                    <p class="hint">Transform the <code>nits</code> vector and return a new <code>Vec&lt;i32&gt;</code></p>
+                </div>
+                <textarea id="code-editor" placeholder="Enter your Rust code here...">nits.iter().map(|x| x * 2).collect()</textarea>
+
+                <div class="button-group">
+                    <button id="compile-btn" class="btn btn-primary">
+                        <span class="btn-text">Compile & Run</span>
+                        <span class="btn-icon">▶</span>
+                    </button>
+                    <button id="example-1" class="btn btn-secondary">Example: Double</button>
+                    <button id="example-2" class="btn btn-secondary">Example: Filter</button>
+                    <button id="example-3" class="btn btn-secondary">Example: Squares</button>
+                </div>
+
+                <div id="status" class="status"></div>
+            </section>
+
+            <section class="results-section">
+                <div class="result-box">
+                    <h3>Input Vector</h3>
+                    <div id="input-display" class="data-display">[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]</div>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="result-box">
+                    <h3>Output Vector</h3>
+                    <div id="output-display" class="data-display">Run the code to see output</div>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <h3>How It Works</h3>
+                <ol>
+                    <li>Write Rust code in the textarea that transforms the <code>nits</code> vector</li>
+                    <li>Click "Compile & Run" to send your code to the backend</li>
+                    <li>The backend wraps your code in a WASM module and compiles it with <code>wasm-pack</code></li>
+                    <li>The compiled WASM is loaded in your browser and executed</li>
+                    <li>The transformed vector is displayed as the output</li>
+                </ol>
+
+                <div class="code-context">
+                    <h4>Your Code Context:</h4>
+                    <pre><code>use wasm_bindgen::prelude::*;
+
+#[wasm_bindgen]
+pub fn transform(nits: Vec&lt;i32&gt;) -> Vec&lt;i32&gt; {
+    <span class="highlight">// YOUR CODE GOES HERE</span>
+}</code></pre>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with Rust, WASM, and ❤️</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
